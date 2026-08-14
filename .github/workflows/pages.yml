@@ -1,4 +1,4 @@
-name: Deploy landing
+name: Deploy Persistent AI Lineage landing
 
 on:
   push:
