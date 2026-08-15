@@ -10,7 +10,7 @@ const docs = [
 ].map(([group, title, path, type = 'markdown']) => ({ group, title, path, type }));
 
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'fix.css', 'redesign.css', 'app.js', 'locale-map.js']) await cp(join(site, file), join(out, file));
+for (const file of ['index.html', 'styles.css', 'fix.css', 'redesign.css', 'app.js', 'locale-map.js', 'favicon.svg', 'robots.txt', 'sitemap.xml']) await cp(join(site, file), join(out, file));
 await cp(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 for (const doc of docs) { const target = join(out, 'record', doc.path); await mkdir(dirname(target), { recursive: true }); await writeFile(target, await readFile(join(root, doc.path))); }
 await mkdir(join(out, 'record'), { recursive: true });
